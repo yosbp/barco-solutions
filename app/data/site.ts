@@ -1,0 +1,41 @@
+export const site = {
+  name: "Barco Soluciones IT",
+  legalName: "Barco Soluciones IT",
+  tagline: "Desarrollo web y sistemas a medida en Caracas",
+  description:
+    "Agencia de desarrollo web en Caracas. Construimos sitios web, tiendas online y automatizaciones a medida para empresas en Venezuela.",
+  url: "https://barcosolucionesit.com",
+  locale: "es-VE",
+  email: "info@barcosolucionesit.com",
+  // Número en formato internacional, sin signos, para wa.me / wa.link
+  whatsapp: "584241417266",
+  phoneDisplay: "+58 424 141 7266",
+  location: {
+    city: "Caracas",
+    region: "Distrito Capital",
+    country: "Venezuela",
+  },
+  hours: "Lunes a viernes, 9:00 – 18:00 (GMT-4)",
+  // TODO: reemplazar con las URLs reales de tus perfiles sociales.
+  // Mientras estén vacías, el pie de página no muestra iconos de redes.
+  socials: [] as { label: string; href: string }[],
+  paymentMethods: [
+    "Pago Móvil",
+    "Transferencia bancaria",
+    "Zelle",
+    "Binance (USDT)",
+  ],
+} as const;
+
+export const whatsappLink = (message?: string) =>
+  `https://wa.me/${site.whatsapp}${
+    message ? `?text=${encodeURIComponent(message)}` : ""
+  }`;
+
+export const navigation = [
+  { label: "Inicio", to: "/" },
+  { label: "Servicios", to: "/servicios" },
+  { label: "Proyectos", to: "/proyectos" },
+  { label: "Nosotros", to: "/nosotros" },
+  { label: "Contacto", to: "/contacto" },
+] as const;

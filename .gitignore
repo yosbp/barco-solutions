@@ -13,10 +13,17 @@ node_modules
 logs
 *.log
 
+# Cloudflare
+.wrangler
+
+# Registros y capturas de la revisión de diseño (Hallmark)
+.hallmark
+
 # Misc
 .DS_Store
 .fleet
 .idea
+.vscode
 
 # Local env files
 .env

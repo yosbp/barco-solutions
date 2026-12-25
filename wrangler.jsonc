@@ -1,0 +1,24 @@
+{
+  // Cloudflare Workers (módulo ES) con Nitro.
+  // Build:  npm run build      (genera .output/)
+  // Deploy: npm run deploy    (wrangler deploy)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "barco-soluciones-it",
+  "main": ".output/server/index.mjs",
+  "compatibility_date": "2026-12-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".output/public",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  }
+  // Secretos (no versionar):
+  //   npx wrangler secret put NUXT_RESEND_API_KEY
+  //   npx wrangler secret put NUXT_TURNSTILE_SECRET_KEY
+  // Vars públicas (si decides fijarlas en el repositorio):
+  //   "vars": {
+  //     "NUXT_PUBLIC_TURNSTILE_SITE_KEY": "1x00000000000000000000AA"
+  //   }
+}

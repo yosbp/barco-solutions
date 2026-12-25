@@ -1,0 +1,42 @@
+/* Hallmark · shape: Portfolio Grid · genre: modern-minimal · theme: Console (deal 3/3, seed agencia-desarrollo-web-caracas-8250) · redesign: full
+ * hero: Stage · nav: slab · footer: colophon · imagery: the product, captured · signature: the work itself, at full fidelity · console: graphite
+ * axes: dark/grotesk-sans/chromatic-amber · posture: restrained · contrast: pass · fold: pass · v2.0.0
+ * Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V5 · weakest: S, la portada podía ser de cualquier agencia; el trabajo real sube a la primera pantalla en vez de una foto de stock */
+
+/* Hallmark · waive 44c · en la página de contacto el hero es el bloque del formulario y los canales · el bloque de contacto lleva el formulario porque el trabajo empieza con una pregunta y no con un titular */
+/* Hallmark · waive 49b · el nombre del servicio son dos palabras y a 320px no cabe en una línea · la portada lo parte en dos a propósito y el móvil lo mantiene en dos */
+
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css";
+
+/* El modo oscuro lo decide el atributo, no una clase. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Los tokens del tema, con nombres que no chocan con los de Tailwind. */
+@theme inline {
+  --color-ground: var(--color-paper);
+  --color-panel: var(--color-paper-2);
+  --color-well: var(--color-paper-3);
+  --color-fg: var(--color-ink);
+  --color-fg-2: var(--color-ink-2);
+  --color-dim: var(--color-muted);
+  --color-hair: var(--color-rule);
+  --color-hair-2: var(--color-rule-2);
+  --color-signal: var(--color-accent);
+  --color-signal-ink: var(--color-accent-ink);
+  --color-signal-soft: var(--color-accent-soft);
+  --color-instrument: var(--color-cool);
+  --color-instrument-soft: var(--color-cool-soft);
+  --color-good: var(--color-ok);
+  --color-bad: var(--color-bad);
+
+  --font-head: var(--font-display);
+  --font-measure: var(--font-outlier);
+
+  --text-hero: var(--text-display);
+  --text-hero-s: var(--text-display-s);
+  --text-head: var(--text-section);
+  --text-item: var(--text-title);
+  --text-lede: var(--text-lead);
+}

@@ -1,25 +1,51 @@
 {
-  "name": "nuxt-app",
+  "name": "barco-soluciones-it",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
   "scripts": {
-    "build": "nuxt build",
     "dev": "nuxt dev",
+    "build": "nuxt build",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
-  },
-  "devDependencies": {
-    "@nuxt/devtools": "latest",
-    "nuxt": "^3.8.2",
-    "sass": "^1.69.7",
-    "vue": "^3.3.10",
-    "vue-router": "^4.2.5"
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "typecheck": "nuxt typecheck",
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:preview": "npm run build && wrangler versions upload"
   },
   "dependencies": {
-    "swiper": "^8.4.6",
-    "vue3-circle-progress": "^1.0.7",
-    "vue3-count-to": "^1.1.2",
-    "vue3-particles": "^2.12.0"
+    "@lucide/vue": "^1.96.0",
+    "@nuxtjs/seo": "^6.2.1",
+    "nuxt": "^4.7.1",
+    "nuxt-gtag": "^5.1.0",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.7"
+  },
+  "overrides": {
+    "oxc-parser": "0.161.0",
+    "nuxt-og-image": {
+      "tailwindcss": "$tailwindcss"
+    }
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "@nuxt/fonts": "^1.2.2",
+    "@nuxt/image": "^2.2.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.4.4",
+    "wrangler": "^4.177.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261217.1": true
   }
 }
