@@ -13,7 +13,7 @@
 useSeo({
   title: "Desarrollo web en Caracas | Barco Soluciones IT",
   description:
-    "Agencia de desarrollo web en Caracas. Sitios web, tiendas online y automatizaciones a medida para empresas en Venezuela. Código propio y soporte en español.",
+    "Agencia de desarrollo web y automatización en Caracas. Sitios web, tiendas online, bots de WhatsApp y sistemas a medida para empresas en Venezuela.",
 });
 
 useJsonLd({

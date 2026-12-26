@@ -9,7 +9,7 @@
           <p>
             Esta política explica qué datos recopilamos en
             <strong>barcosolucionesit.com</strong>, para qué los usamos y cómo puedes ejercer tus
-            derechos. Al enviar-nos un formulario aceptas lo que se describe aquí.
+            derechos. Al enviarnos un formulario aceptas lo que se describe aquí.
           </p>
 
           <h2>Qué datos recogemos</h2>
@@ -20,7 +20,7 @@
             </li>
             <li>
               <strong>Los técnicos:</strong> tipo de navegador, páginas visitadas y datos agregados
-              anónimos de uso, mediante analítica sin cookies invasivas.
+              anónimos de uso, mediante analítica propia que solo arranca si la aceptas.
             </li>
           </ul>
 
@@ -46,10 +46,22 @@
             razonable.
           </p>
 
-          <h2>Cookies</h2>
+          <h2>Cookies y analítica</h2>
           <p>
-            El sitio no utiliza cookies publicitarias ni de seguimiento entre sitios. Si activamos
-            analítica propia, emplearemos únicamente identificadores anónimos.
+            El sitio no utiliza cookies publicitarias ni de seguimiento entre sitios. Medimos las
+            visitas con Google Analytics 4, que nos dice qué páginas se miran y cómo se llega a
+            ellas.
+          </p>
+          <p>
+            La analítica solo arranca si aceptas. Hasta que decidas, Google recibe pings sin
+            identificar y sin escribir cookies. Si aceptas, se guarda un identificador para saber
+            qué páginas se repiten y cuáles no: no usamos esa información para publicidad ni la
+            cedemos a terceros. Puedes cambiar tu decisión cuando quieras, desde el enlace
+            «Preferencias de cookies» del pie de página.
+          </p>
+          <p>
+            Además guardamos en tu navegador el tema claro u oscuro que elegiste, para que la página
+            se vea igual al recargarla. Eso no sale de tu equipo.
           </p>
 
           <h2>Cambios</h2>

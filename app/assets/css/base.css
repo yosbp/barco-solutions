@@ -49,7 +49,8 @@
 
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     margin: 0;
     font-family: var(--font-display);
     font-weight: var(--display-weight, 500);
@@ -69,7 +70,8 @@
     max-width: 30ch;
     font-size: var(--text-section);
   }
-  h3 {
+  h3,
+  h4 {
     max-width: 40ch;
     font-size: var(--text-title);
     line-height: 1.2;
@@ -118,6 +120,13 @@
     margin-inline: auto;
     padding-inline: var(--gutter);
     box-sizing: border-box;
+  }
+
+  /* El aviso de cookies vive pegado al fondo: el pie no queda debajo. El
+     espacio se abre solo si el aviso está en pantalla, así que no hay salto
+     de maquetación cuando la persona ya decidió. */
+  .consent-shell:has(> .consent-banner) {
+    padding-bottom: var(--space-3xl);
   }
 
   .num,

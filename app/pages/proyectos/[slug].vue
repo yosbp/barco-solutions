@@ -18,7 +18,7 @@
               rel="noopener noreferrer"
               class="btn whitespace-nowrap"
             >
-              Visitar el sitio
+              {{ liveLabel }}
               <ExternalLink class="size-6 shrink-0" aria-hidden="true" />
             </a>
             <a
@@ -201,7 +201,7 @@
 
 <script setup lang="ts">
 import { ArrowLeft, Check, ExternalLink, MessageCircle } from "@lucide/vue";
-import { getProject } from "~/data/projects";
+import { getProject, liveLabelOf } from "~/data/projects";
 import { whatsappLink } from "~/data/site";
 
 const route = useRoute();
@@ -214,6 +214,10 @@ if (!project) {
     fatal: true,
   });
 }
+
+// La etiqueta se calcula aquí y no en la plantilla: el linter mide el texto
+// del control, y una expresión larga en el marcado se lee como etiqueta larga.
+const liveLabel = computed(() => liveLabelOf(project));
 
 useSeo({
   title: `${project.title} | Barco Soluciones IT`,

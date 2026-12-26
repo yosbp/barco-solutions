@@ -5,8 +5,7 @@
         <div class="lg:col-span-5">
           <SiteLogo class="h-8 w-auto" />
           <p class="text-dim mt-(--space-md) max-w-[46ch] text-sm leading-relaxed">
-            Construimos sitios, tiendas y automatizaciones a medida para
-            empresas en Venezuela.
+            Construimos sitios, tiendas y automatizaciones a medida para empresas en Venezuela.
           </p>
         </div>
 
@@ -28,10 +27,7 @@
           <h2 class="label">Empresa</h2>
           <ul class="mt-(--space-md) space-y-2">
             <li v-for="item in companyLinks" :key="item.to">
-              <NuxtLink
-                :to="item.to"
-                class="text-dim hover:text-fg text-sm transition-colors"
-              >
+              <NuxtLink :to="item.to" class="text-dim hover:text-fg text-sm transition-colors">
                 {{ item.label }}
               </NuxtLink>
             </li>
@@ -66,10 +62,8 @@
       <div
         class="hairline mt-(--space-2xl) flex flex-col gap-3 pt-(--space-lg) text-xs sm:flex-row sm:items-center sm:justify-between"
       >
-        <p class="text-dim">
-          © {{ year }} Barco Soluciones IT. Hecho en Caracas, Venezuela.
-        </p>
-        <nav aria-label="Legal" class="flex gap-(--space-md)">
+        <p class="text-dim">© {{ year }} Barco Soluciones IT. Hecho en Caracas, Venezuela.</p>
+        <nav aria-label="Legal" class="flex flex-wrap gap-(--space-md)">
           <NuxtLink
             v-for="item in legalLinks"
             :key="item.to"
@@ -78,6 +72,14 @@
           >
             {{ item.label }}
           </NuxtLink>
+          <button
+            v-if="hasAnalytics"
+            type="button"
+            class="text-dim hover:text-fg transition-colors"
+            @click="reopen"
+          >
+            Preferencias de cookies
+          </button>
         </nav>
       </div>
     </div>
@@ -89,6 +91,14 @@ import { services } from "~/data/services";
 import { site, whatsappLink } from "~/data/site";
 
 const year = new Date().getFullYear();
+
+const config = useRuntimeConfig();
+const { reopen } = useConsent();
+
+// El botón solo tiene sentido si hay algo que medir.
+const hasAnalytics = computed(() =>
+  Boolean((config.public.gtag as { id?: string } | undefined)?.id),
+);
 
 const companyLinks = [
   { label: "Proyectos", to: "/proyectos" },

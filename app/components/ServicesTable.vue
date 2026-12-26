@@ -5,14 +5,13 @@
         <div class="lg:col-span-7">
           <h2>Qué hacemos</h2>
           <p class="text-dim mt-(--space-lg) max-w-[46ch] text-sm leading-relaxed">
-            Trabajamos por proyecto o con un plan mensual. Siempre con precio cerrado y el código en
-            tu poder.
+            Crear lo que falta, automatizar lo que se repite, sostener lo que ya está.
           </p>
         </div>
 
         <div class="lg:col-span-5 lg:text-right">
           <NuxtLink to="/servicios" class="btn whitespace-nowrap">
-            Ver los servicios en detalle
+            Ver los servicios
           </NuxtLink>
         </div>
       </div>
@@ -37,9 +36,12 @@
         </div>
       </div>
 
+      <!-- En escritorio, la tabla agrupa los servicios por intención: el
+           grupo es una fila de encabezado, no un título suelto. -->
       <table class="mt-(--space-xl) hidden w-full border-collapse sm:table">
         <caption class="visually-hidden">
-          Servicios y qué resuelve cada uno
+          Servicios agrupados por lo que resuelven, con una línea de resultado
+          por cada uno
         </caption>
         <thead>
           <tr>
@@ -47,8 +49,17 @@
             <th scope="col" class="label text-left">Qué resuelve</th>
           </tr>
         </thead>
-        <tbody>
-          <tr v-for="service in services" :key="service.slug" class="align-top">
+        <tbody v-for="group in groups" :key="group.id">
+          <tr>
+            <th
+              scope="colgroup"
+              colspan="2"
+              class="border-hair label border-t pt-(--space-lg) pb-(--space-sm) text-left"
+            >
+              {{ group.label }}
+            </th>
+          </tr>
+          <tr v-for="service in group.services" :key="service.slug" class="align-top">
             <th
               scope="row"
               class="border-hair text-fg border-t py-(--space-lg) text-left font-medium"
@@ -71,5 +82,12 @@
 </template>
 
 <script setup lang="ts">
-import { services } from "~/data/services";
+import { serviceGroups, services } from "~/data/services";
+
+const groups = computed(() =>
+  serviceGroups.map((group) => ({
+    ...group,
+    services: services.filter((service) => service.group === group.id),
+  })),
+);
 </script>

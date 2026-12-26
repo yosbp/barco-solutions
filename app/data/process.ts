@@ -46,25 +46,17 @@ export const processSteps: ProcessStep[] = [
 export interface Stat {
   value: string;
   label: string;
-  hint: string;
 }
 
+/**
+ * Solo cifras que se pueden comprobar en este mismo sitio: el tiempo de
+ * respuesta que prometemos, la garantía que entrega cada servicio y los
+ * proyectos que están en producción.
+ */
 export const stats: Stat[] = [
-  {
-    value: "100%",
-    label: "Código a medida",
-    hint: "Sin plantillas compradas ni contenido genérico",
-  },
-  {
-    value: "24 h",
-    label: "Respuesta promedio",
-    hint: "Te contestamos en un día hábil",
-  },
-  {
-    value: "Caracas",
-    label: "Base de operaciones",
-    hint: "Atendemos clientes en toda Venezuela",
-  },
+  { value: "24 h", label: "respuesta promedio" },
+  { value: "30–60", label: "días de garantía" },
+  { value: "4", label: "proyectos en producción" },
 ];
 
 export interface Differentiator {
@@ -74,23 +66,23 @@ export interface Differentiator {
 
 export const differentiators: Differentiator[] = [
   {
-    title: "Te hablamos claro",
+    title: "Precio cerrado antes de empezar",
     description:
-      "El técnico explicado en español de negocio, con presupuesto cerrado y plazos que cumplimos.",
-  },
-  {
-    title: "Velocidad primero",
-    description:
-      "Cada sitio se optimiza para Core Web Vitals desde el primer día, no al final.",
+      "Cotizamos por alcance, con el precio y el plazo por escrito. Si el alcance cambia, lo acordamos antes.",
   },
   {
     title: "El código es tuyo",
     description:
-      "Entregamos cuentas, repositorio y documentación. Puedes cambiar de proveedor.",
+      "Entregamos repositorio, cuentas, dominio y documentación. Puedes cambiar de proveedor cuando quieras.",
   },
   {
-    title: "Soporte en Venezuela",
+    title: "Ves el avance cada semana",
     description:
-      "Atendemos por WhatsApp en horario laboral, sin translators ni tickets perdidos.",
+      "Entregas parciales: ves el sistema funcionando cada semana, no solo al final.",
+  },
+  {
+    title: "Soporte sin intermediarios",
+    description:
+      "Atendemos por WhatsApp en horario laboral, sin intermediarios ni tickets perdidos.",
   },
 ];

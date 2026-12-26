@@ -6,18 +6,18 @@ Sitio web de la agencia de desarrollo web en Caracas. Construido con **Nuxt 4**,
 
 ## Stack
 
-| Capa | Tecnología |
-| --- | --- |
-| Framework | Nuxt 4.7 (Vue 3.5, Vue Router 5) |
-| UI | Tailwind CSS v4 (vía `@tailwindcss/vite`) + tokens del tema Console |
-| Diseño | `design.md` (sistema cerrado) · `app/assets/css/tokens.css` · `app/assets/css/base.css` |
-| SEO | `@nuxtjs/seo`: `nuxt-seo-utils`, `nuxt-schema-org`, `nuxt-site-config`, `@nuxtjs/robots`, `@nuxtjs/sitemap`, `@nuxtjs/link-checker` |
-| Imágenes | `@nuxt/image` con el proveedor `ipxStatic` (se generan en el build) |
-| Tipografía | `@nuxt/fonts` — Inter + Space Grotesk auto-alojadas |
-| Medición | `nuxt-gtag` (se activa con `NUXT_PUBLIC_GA_ID`) |
-| Servidor | Nitro → preset `cloudflare_module` (Cloudflare Workers) |
-| Formulario | Ruta Nitro `POST /api/contact` + Resend + Cloudflare Turnstile |
-| Calidad | ESLint (`@nuxt/eslint`), Prettier, `nuxt typecheck`, Hallmark `sloplint` |
+| Capa       | Tecnología                                                                                                                          |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Framework  | Nuxt 4.7 (Vue 3.5, Vue Router 5)                                                                                                    |
+| UI         | Tailwind CSS v4 (vía `@tailwindcss/vite`) + tokens del tema Console                                                                 |
+| Diseño     | `design.md` (sistema cerrado) · `app/assets/css/tokens.css` · `app/assets/css/base.css`                                             |
+| SEO        | `@nuxtjs/seo`: `nuxt-seo-utils`, `nuxt-schema-org`, `nuxt-site-config`, `@nuxtjs/robots`, `@nuxtjs/sitemap`, `@nuxtjs/link-checker` |
+| Imágenes   | `@nuxt/image` con el proveedor `ipxStatic` (se generan en el build)                                                                 |
+| Tipografía | `@nuxt/fonts` — Inter + Space Grotesk auto-alojadas                                                                                 |
+| Medición   | `nuxt-gtag` (se activa con `NUXT_PUBLIC_GA_ID`)                                                                                     |
+| Servidor   | Nitro → preset `cloudflare_module` (Cloudflare Workers)                                                                             |
+| Formulario | Ruta Nitro `POST /api/contact` + Resend + Cloudflare Turnstile                                                                      |
+| Calidad    | ESLint (`@nuxt/eslint`), Prettier, `nuxt typecheck`, Hallmark `sloplint`                                                            |
 
 Sin dependencias legacy: se eliminaron WOW.js, Isotope, Pace.js, Splitting, simpleParallax, Swiper, vue3-particles, vue3-count-to, vue3-circle-progress y Sass.
 
@@ -247,15 +247,15 @@ El bundle de producción sí es para Workers.
 
 Todo el contenido editable vive en `app/data/`:
 
-| Archivo | Qué contiene |
-| --- | --- |
-| `site.ts` | Nombre, descripción, WhatsApp, correo, ciudad, horarios, redes sociales |
-| `services.ts` | Los 6 servicios (título, resumen, qué incluye, qué recibes) |
-| `projects.ts` | Los proyectos del portafolio (uno por objeto) |
-| `clients.ts` | Logos de clientes |
-| `faq.ts` | Preguntas frecuentes |
-| `process.ts` | Pasos del proceso, cifras y diferenciales |
-| `testimonials.ts` | Testimonios (array vacío por ahora) |
+| Archivo           | Qué contiene                                                            |
+| ----------------- | ----------------------------------------------------------------------- |
+| `site.ts`         | Nombre, descripción, WhatsApp, correo, ciudad, horarios, redes sociales |
+| `services.ts`     | Los 6 servicios (título, resumen, qué incluye, qué recibes)             |
+| `projects.ts`     | Los proyectos del portafolio (uno por objeto)                           |
+| `clients.ts`      | Logos de clientes                                                       |
+| `faq.ts`          | Preguntas frecuentes                                                    |
+| `process.ts`      | Pasos del proceso, cifras y diferenciales                               |
+| `testimonials.ts` | Testimonios (array vacío por ahora)                                     |
 
 El contenido no tiene Markdown: todo son datos de TypeScript. Así el copy se
 revisa en un solo sitio y el HTML sale con el mismo estilo en cada página.
@@ -278,6 +278,8 @@ revisa en un solo sitio y el HTML sale con el mismo estilo en cada página.
 5. **Correo**: el dominio no tiene registros MX visibles. Si el correo de
    `info@barcosolucionesit.com` no llega, revisa el hosting del correo.
 6. **Google Analytics**: define `NUXT_PUBLIC_GA_ID` para activar la medición.
+   Ya está montado el modo de consentimiento (ver más abajo); solo falta el
+   ID de medición real.
 7. **Turnstile** (opcional): define `NUXT_PUBLIC_TURNSTILE_SITE_KEY` en
    `wrangler.jsonc` o como variable pública en el panel de Cloudflare.
 8. **Fotos propias**: la portada usa capturas reales de los proyectos. Si
@@ -290,6 +292,8 @@ revisa en un solo sitio y el HTML sale con el mismo estilo en cada página.
 10. **Una banda de novedades**: las agencias internacionales la tienen ("Latest",
     "Studio news"). Es el bloque que más fácil se queda viejo: solo entra si
     hay algo que contar.
+11. **Search Console** y **Perfil de Empresa en Google**: pendientes de dar de
+    alta el dominio nuevo.
 
 ### Lo que se movió de sitio
 
@@ -298,8 +302,41 @@ revisa en un solo sitio y el HTML sale con el mismo estilo en cada página.
   cada servicio (en `/servicios`).
 - Los resúmenes de los proyectos se acortaron para que la home quepa en el
   presupuesto de palabras; el texto largo sigue en cada ficha de caso.
-8. **Search Console** y **Perfil de Empresa en Google**: pendientes de dar de
-   alta el dominio nuevo.
+
+---
+
+## Medición (Google Analytics 4)
+
+La medición se activa sola con `NUXT_PUBLIC_GA_ID` (formato `G-XXXXXXXXXX`).
+Sin esa variable no se carga el script de Google ni aparece el aviso de
+cookies, y el sitio no pide nada.
+
+Con la variable puesta, el sitio funciona así:
+
+- **Denegado por defecto.** El script que va en el `<head>` pone el
+  consentimiento en `denied` antes de que se cargue el de Google, así que no
+  se escribe ninguna cookie antes de que la persona conteste. Hasta que
+  decide, Google solo recibe pings sin identificar.
+- **El aviso.** `app/components/ConsentBanner.vue` sale abajo con dos botones:
+  _Aceptar_ y _Solo los necesarios_. La decisión se guarda en `localStorage`
+  (clave `bsi-consent`) y se le pasa a Google con un `consent update`.
+- **Se puede cambiar.** El pie tiene el enlace _Preferencias de cookies_, que
+  vuelve a abrir el aviso (`app/composables/useConsent.ts`).
+- **Sin publicidad.** `allow_google_signals: false`: no hay audiencias de
+  publicidad ni de remarketing, que es lo que promete la política de privacidad.
+- **El CSP.** `public/_headers` tiene que permitir `https://www.googletagmanager.com`
+  en `script-src` y `https://*.google-analytics.com` en `connect-src`, o el
+  navegador bloquea el script y la consola se llena de errores.
+
+Para probarlo sin una propiedad real, arranca con un ID de mentira:
+
+```bash
+NUXT_PUBLIC_GA_ID=G-TEST1234 npm run dev
+node scripts/consent-check.mjs http://localhost:3000/
+```
+
+El script imprime, paso a paso, el banner, lo que hay en el `dataLayer`, lo que
+se guarda en el navegador y qué cookies aparecen.
 
 ---
 

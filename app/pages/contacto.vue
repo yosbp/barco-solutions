@@ -2,7 +2,7 @@
   <ContactSection
     :heading="1"
     title="Escríbenos. Te respondemos en 24 horas."
-    lead="Contanos qué necesitas y te mandamos un presupuesto con precios y plazos."
+    lead="Cuéntanos qué necesitas y te mandamos un presupuesto con precios y plazos."
   />
   <WorkStrip />
   <NextSteps />

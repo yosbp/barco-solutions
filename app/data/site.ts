@@ -1,9 +1,9 @@
 export const site = {
   name: "Barco Soluciones IT",
   legalName: "Barco Soluciones IT",
-  tagline: "Desarrollo web y sistemas a medida en Caracas",
+  tagline: "Webs que traen clientes y sistemas que hacen el trabajo",
   description:
-    "Agencia de desarrollo web en Caracas. Construimos sitios web, tiendas online y automatizaciones a medida para empresas en Venezuela.",
+    "Agencia de desarrollo web y automatización en Caracas. Sitios web, tiendas online, automatización de WhatsApp y sistemas a medida para empresas en Venezuela.",
   url: "https://barcosolucionesit.com",
   locale: "es-VE",
   email: "info@barcosolucionesit.com",

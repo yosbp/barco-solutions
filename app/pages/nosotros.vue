@@ -1,10 +1,16 @@
 <template>
-  <!-- La agencia: quiénes somos y desde dónde. -->
-  <section class="border-hair border-b pt-(--section-gap-s) pb-(--space-2xl)">
+  <!-- La agencia: quiénes somos y desde dónde. El padding de arriba es el
+       largo (`--section-gap-l`) para que el bloque baje y no queden 180px
+       vacíos antes del pliegue (gate 79). -->
+  <section class="border-hair border-b pt-(--section-gap-l) pb-(--space-2xl)">
     <div class="container">
       <div class="grid gap-(--gap-columns) lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-7">
-          <h1>Un equipo pequeño que responde como si fuera tuyo</h1>
+          <h1>Un equipo pequeño, sin intermediarios.</h1>
+
+          <p class="lead mt-(--space-lg)">
+            Quien te responde por WhatsApp es quien escribe el código.
+          </p>
 
           <p class="mt-(--space-lg) max-w-[58ch] leading-relaxed">
             Barco Soluciones IT nació en Caracas para resolver un problema concreto: las empresas
@@ -33,7 +39,7 @@
         <figure class="panel overflow-hidden lg:col-span-5">
           <NuxtImg
             src="/img/min-area4.webp"
-            alt="Barco Soluciones IT trabajando con un cliente en Caracas"
+            alt="Dos personas revisando un diagrama de flujo en una pizarra, con el código abierto en un portátil"
             width="900"
             height="640"
             fit="cover"
@@ -55,6 +61,10 @@
           <h2 class="text-head">Con qué trabajamos</h2>
           <p class="lead mt-(--space-md)">
             El stack con el que escribimos, publicamos y damos soporte.
+          </p>
+          <p class="text-dim mt-(--space-md) max-w-[42ch] text-sm leading-relaxed">
+            WordPress cuando tu equipo va a editar el contenido; código a medida cuando el
+            proyecto pide rendimiento, integraciones o un sistema propio.
           </p>
         </div>
 

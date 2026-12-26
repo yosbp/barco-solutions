@@ -3,10 +3,9 @@
     <div class="container">
       <div class="grid gap-(--gap-columns) lg:grid-cols-12">
         <div class="lg:col-span-8">
-          <h2>Trabajo, 2024 a 2026.</h2>
+          <h2>El trabajo, en producción</h2>
           <p class="lead mt-(--space-md)">
-            Cuatro proyectos para Caracas City, el cliente con el que más
-            trabajamos.
+            Cuatro proyectos que puedes abrir ahora mismo.
           </p>
         </div>
       </div>

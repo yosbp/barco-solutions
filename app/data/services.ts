@@ -1,29 +1,54 @@
+export type ServiceGroup = "crear" | "automatizar" | "sostener";
+
 export interface Service {
   slug: string;
   title: string;
   icon: string;
-  /** Una línea para el índice de la home. */
+  /** El grupo de intención al que pertenece. */
+  group: ServiceGroup;
+  /** Una línea de resultado: la que leen el índice de la home y el de servicios. */
   short: string;
-  summary: string;
   description: string;
   includes: string[];
   deliverables: string[];
 }
+
+/**
+ * Los servicios se agrupan por lo que el cliente quiere resolver, no por la
+ * tecnología: primero lo que falta, después lo que se repite y por último lo
+ * que ya está en pie.
+ */
+export const serviceGroups: { id: ServiceGroup; label: string; line: string }[] = [
+  {
+    id: "crear",
+    label: "Crear",
+    line: "Lo que tu negocio todavía no tiene.",
+  },
+  {
+    id: "automatizar",
+    label: "Automatizar",
+    line: "Lo que hoy se hace a mano, todos los días.",
+  },
+  {
+    id: "sostener",
+    label: "Sostener",
+    line: "Lo que ya está publicado y tiene que seguir funcionando.",
+  },
+];
 
 export const services: Service[] = [
   {
     slug: "desarrollo-web",
     title: "Desarrollo web a medida",
     icon: "code",
-    short: "Sitios y landings construidos desde cero.",
-    summary:
-      "Sitios corporativos y landings de alto rendimiento, construidos desde cero y listos para posicionar.",
+    group: "crear",
+    short: "El sitio que recibe a tu cliente.",
     description:
       "Diseñamos y programamos sitios web pensados para vender: carga rápida, estructura SEO desde el primer día y un panel de contenidos que tu equipo puede usar sin depender de nosotros.",
     includes: [
       "Diseño UI/UX propio, sin plantillas genéricas",
       "Sitio responsive, optimizado para móviles y SEO técnico",
-      "Panel de contenidos y Dominio configurado",
+      "Panel de contenidos y dominio configurados",
       "Certificado SSL, analítica y Google Search Console",
     ],
     deliverables: [
@@ -37,9 +62,8 @@ export const services: Service[] = [
     slug: "ecommerce",
     title: "Tiendas online",
     icon: "cart",
-    short: "Tiendas con pagos, inventario y envíos.",
-    summary:
-      "E-commerce con pagos, inventario y envíos, integrados con las pasarelas que se usan en Venezuela.",
+    group: "crear",
+    short: "La tienda que cobra, con inventario al día.",
     description:
       "Montamos tiendas que venden de verdad: catálogo fácil de actualizar, cupones, control de stock y medios de pago locales, con reportes de pedidos para que sepas qué se está moviendo.",
     includes: [
@@ -50,18 +74,39 @@ export const services: Service[] = [
     ],
     deliverables: [
       "Carga inicial de productos",
-      "Pruebas de compra end-to-end",
+      "Pruebas de compra de principio a fin",
       "Capacitación de 1 hora por video",
-      "Soporte 60 días post-launch",
+      "Soporte 60 días después de publicar",
+    ],
+  },
+  {
+    slug: "sistemas-a-medida",
+    title: "Sistemas y dashboards",
+    icon: "dashboard",
+    group: "crear",
+    short: "Tus números en una pantalla, sin hojas de cálculo.",
+    description:
+      "Cuando las hojas de cálculo dejan de dar abasto, construimos el sistema que necesitas: control de clientes, inventario, indicadores y reportes que se actualizan solos. El análisis se calcula en la base de datos, así que el panel responde rápido aunque la tabla crezca.",
+    includes: [
+      "Arquitectura y modelo de datos",
+      "Roles, permisos y multi-usuario",
+      "Paneles con indicadores en vivo",
+      "Análisis de datos y agregados en la base de datos",
+      "Exportación a Excel y PDF",
+    ],
+    deliverables: [
+      "Entorno de pruebas",
+      "Manual de usuario",
+      "Despliegue y migración de datos",
+      "Garantía de 60 días",
     ],
   },
   {
     slug: "automatizacion",
     title: "Automatización de procesos",
     icon: "workflow",
-    short: "Tareas repetitivas convertidas en flujos.",
-    summary:
-      "Tareas repetitivas convertidas en flujos automáticos: menos trabajo manual, menos errores.",
+    group: "automatizar",
+    short: "El trabajo repetitivo, hecho solo.",
     description:
       "Mapeamos tu operación y automatizamos lo que se repite: reportes, carga de datos, avisos, integraciones entre sistemas y atención por WhatsApp.",
     includes: [
@@ -78,34 +123,11 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "sistemas-a-medida",
-    title: "Sistemas y dashboards",
-    icon: "dashboard",
-    short: "Paneles con los datos de tu empresa.",
-    summary:
-      "Paneles internos, intranets y herramientas a medida que se conectan con los datos de tu empresa.",
-    description:
-      "Cuando las hojas de cálculo dejan de dar abasto, construimos el sistema que necesitas: control de clientes, inventario, indicadores y reportes que se actualizan solos.",
-    includes: [
-      "Arquitectura y modelo de datos",
-      "Roles, permisos y multi-usuario",
-      "Paneles con indicadores en vivo",
-      "Exportación a Excel y PDF",
-    ],
-    deliverables: [
-      "Entorno de pruebas",
-      "Manual de usuario",
-      "Despliegue y migración de datos",
-      "Garantía de 60 días",
-    ],
-  },
-  {
     slug: "mantenimiento",
     title: "Mantenimiento y soporte",
     icon: "support",
+    group: "sostener",
     short: "Hosting, respaldos y soporte.",
-    summary:
-      "Hosting, actualizaciones, respaldos y monitoreo para que tu web nunca sea el problema.",
     description:
       "Nos quedamos a cargo de la operación: copias de seguridad, actualizaciones, monitoreo, certificados y soporte con tiempos de respuesta claros.",
     includes: [
@@ -125,9 +147,8 @@ export const services: Service[] = [
     slug: "seo-y-rendimiento",
     title: "SEO local y rendimiento",
     icon: "search",
-    short: "Velocidad y datos estructurados.",
-    summary:
-      "Que te encuentren en Caracas y que la web cargue rápido, también con datos móviles.",
+    group: "sostener",
+    short: "Que te encuentren y que cargue rápido.",
     description:
       "Trabajamos la parte técnica y de contenido que más impacta: velocidad real (Core Web Vitals), datos estructurados y perfil de empresa en Google.",
     includes: [
@@ -144,9 +165,3 @@ export const services: Service[] = [
     ],
   },
 ];
-
-export const serviceCategories = [
-  { value: "web", label: "Sitios web" },
-  { value: "automation", label: "Automatización" },
-  { value: "data", label: "Sistemas y datos" },
-] as const;

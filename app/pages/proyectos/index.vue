@@ -27,10 +27,10 @@
         </figure>
 
         <div class="lg:col-span-5">
-          <h1>El trabajo que entregamos</h1>
+          <h1>El trabajo, por dentro.</h1>
 
           <p class="lead mt-(--space-lg)">
-            Sitios, automatizaciones y sistemas que ya están en producción.
+            Cuatro proyectos en producción, cada uno con su enlace.
           </p>
 
           <div class="mt-(--space-xl) flex flex-wrap gap-(--space-sm)">
@@ -128,7 +128,7 @@
                 rel="noopener noreferrer"
                 class="text-dim hover:text-fg mt-(--space-sm) inline-flex items-center gap-2 text-sm underline underline-offset-4"
               >
-                Visitar el sitio
+                {{ liveLabelOf(project) }}
                 <ExternalLink class="size-6 shrink-0" aria-hidden="true" />
               </a>
             </div>
@@ -144,8 +144,7 @@
       <div class="flex flex-wrap items-end justify-between gap-(--gap-columns)">
         <h2>El registro</h2>
         <p class="text-dim max-w-[46ch] text-sm leading-relaxed">
-          Los cuatro proyectos de Caracas City, con lo que lleva cada uno por
-          dentro.
+          Los cuatro proyectos, con lo que lleva cada uno por dentro.
         </p>
       </div>
 
@@ -200,7 +199,7 @@
 
 <script setup lang="ts">
 import { ExternalLink } from "@lucide/vue";
-import { projectCategories, projects } from "~/data/projects";
+import { projectCategories, projects, liveLabelOf } from "~/data/projects";
 import { whatsappLink } from "~/data/site";
 
 const active = ref<(typeof projectCategories)[number]["value"]>("all");

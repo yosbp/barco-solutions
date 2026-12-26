@@ -14,6 +14,8 @@ export interface Project {
   imageAlt: string;
   gallery?: string[];
   url?: string;
+  /** Cómo se llama el enlace a producción. Por defecto, "Visitar el sitio". */
+  liveLabel?: string;
   tags: string[];
   challenge: string;
   solution: string;
@@ -36,6 +38,7 @@ export const projects: Project[] = [
       "Landing pública de Señales, el producto de Caracas City: el mensaje diario con la hora de salida, la magnitud del público y la ruta",
     gallery: ["/img/portfolio/senales-calculo.webp"],
     url: "https://caracascity.com/senales",
+    liveLabel: "Ver el producto",
     tags: ["Laravel 12", "Postgres", "WhatsApp API", "Nuxt 4", "Workers"],
     challenge:
       "Faltaba el dato que le sirve a un chofer: cuándo se vacía un local. Cada desfasaje entre el catálogo y la tabla terminaba en un brief con la hora equivocada.",
@@ -122,6 +125,7 @@ export const projects: Project[] = [
     imageAlt:
       "Perfil de Instagram de Caracas City con las publicaciones automáticas de la agenda del día",
     url: "https://www.instagram.com/caracascityve/",
+    liveLabel: "Ver el perfil",
     tags: ["Automatización", "Instagram API", "Scraping", "Laravel"],
     challenge:
       "El catálogo de eventos se raspa varias veces al día y las publicaciones de redes se armaban a mano, todos los días. Cada publicación era una hora de trabajo y el resultado cambiaba según el día, sin que nadie supiera de dónde salía cada dato.",
@@ -145,6 +149,7 @@ export const projects: Project[] = [
     imageAlt:
       "Panel público de métricas de Caracas City: eventos, categorías, empresas, visitas y clics",
     url: "https://caracascity.com/caracascity-en-numeros",
+    liveLabel: "Ver el panel",
     tags: ["Dashboard", "Postgres", "SQL", "Nuxt"],
     challenge:
       "El tráfico del sitio vivía en una tabla que crece cada día, y el resumen se armaba en PHP: la aplicación se traía todas las filas y las agrupaba en memoria. Con el tiempo, ese cálculo se volvió la parte lenta de la página, y el panel interno repetía el mismo trabajo para cada lectura.",
@@ -166,3 +171,7 @@ export const projectCategories = [
 ] as const;
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+
+/** Cómo se llama el enlace a producción de un proyecto. */
+export const liveLabelOf = (project: Project) =>
+  project.liveLabel ?? "Visitar el sitio";

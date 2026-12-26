@@ -3,6 +3,9 @@ import { defineOrganization } from "nuxt-schema-org/schema";
 
 const isProduction = process.env.NODE_ENV === "production";
 
+// La medición solo existe si hay un ID configurado.
+const gaId = process.env.NUXT_PUBLIC_GA_ID ?? "";
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: "2026-12-25",
@@ -19,13 +22,7 @@ export default defineNuxtConfig({
     payloadExtraction: false,
   },
 
-  modules: [
-    "@nuxt/image",
-    "@nuxt/fonts",
-    "@nuxtjs/seo",
-    "nuxt-gtag",
-    "@nuxt/eslint",
-  ],
+  modules: ["@nuxt/image", "@nuxt/fonts", "@nuxtjs/seo", "nuxt-gtag", "@nuxt/eslint"],
 
   css: ["~/assets/css/main.css"],
 
@@ -39,7 +36,7 @@ export default defineNuxtConfig({
     url: "https://barcosolucionesit.com",
     name: "Barco Soluciones IT",
     description:
-      "Agencia de desarrollo web en Caracas. Sitios web, tiendas online y automatizaciones a medida para empresas en Venezuela.",
+      "Agencia de desarrollo web y automatización en Caracas. Sitios web, tiendas online, automatización de WhatsApp y sistemas a medida para empresas en Venezuela.",
     lang: "es",
     // El stack de SEO lee el idioma de `defaultLocale`, no de `lang`.
     // Sin esto el módulo cae en "en" y escribe `lang="en"` en un sitio en
@@ -136,8 +133,16 @@ export default defineNuxtConfig({
 
   gtag: {
     // Se activa sola cuando existe la variable de entorno.
-    id: process.env.NUXT_PUBLIC_GA_ID ?? "",
-    enabled: Boolean(process.env.NUXT_PUBLIC_GA_ID),
+    id: gaId,
+    enabled: Boolean(gaId),
+    // El script se carga con `defer`: no compite con el primer pintado.
+    loadingStrategy: "defer",
+    config: {
+      // Sin audiencias de publicidad ni de remarketing: la promesa de la
+      // política de privacidad es que no hay perfiles para la publicidad.
+      allow_google_signals: false,
+      send_page_view: true,
+    },
   },
 
   runtimeConfig: {
@@ -206,9 +211,7 @@ export default defineNuxtConfig({
     //
     // Para probar en Node el bundle de producción:
     //   NITRO_PRESET=node-server npm run build
-    preset:
-      process.env.NITRO_PRESET ||
-      (isProduction ? "cloudflare_module" : "node-server"),
+    preset: process.env.NITRO_PRESET || (isProduction ? "cloudflare_module" : "node-server"),
 
     cloudflare: {
       // El bundle del worker importa `node:buffer`, `node:process` y
@@ -274,6 +277,19 @@ export default defineNuxtConfig({
             "(function(){try{var e=document.documentElement;var t=localStorage.getItem('bsi-theme')||'dark';e.dataset.theme=t;e.style.colorScheme=t;}catch(_){}})();",
           tagPosition: "head",
         },
+        ...(gaId
+          ? [
+              {
+                // El consentimiento va antes que el script de Google: sin
+                // esto se escribe la cookie de medición antes de que la
+                // persona conteste. Denegado por defecto; el visto bueno ya
+                // guardado sube la analítica.
+                innerHTML:
+                  "(function(){try{var s=localStorage.getItem('bsi-consent');window.dataLayer=window.dataLayer||[];function g(){window.dataLayer.push(arguments);}g('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:s==='granted'?'granted':'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',wait_for_update:500});}catch(_){}})();",
+                tagPosition: "head" as const,
+              },
+            ]
+          : []),
       ],
     },
   },

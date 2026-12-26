@@ -1,12 +1,14 @@
 <template>
-  <!-- La promesa y el índice: los seis servicios, de una vez. -->
+  <!-- La promesa y el índice: los seis servicios, agrupados por intención. -->
   <section class="border-hair border-b pt-(--section-gap-l) pb-(--section-gap-s)">
     <div class="container">
       <div class="grid gap-(--gap-columns) lg:grid-cols-12 lg:items-start">
         <div class="lg:col-span-7">
-          <h1>Seis formas de convertir tu operación en algo que vende</h1>
+          <h1>Seis servicios con alcance y plazo escritos.</h1>
 
-          <p class="lead mt-(--space-lg)">Cada proyecto se cotiza por alcance.</p>
+          <p class="lead mt-(--space-lg)">
+            Elige el que te falta. Si dudas, lo vemos en 20 minutos.
+          </p>
 
           <div class="mt-(--space-xl) flex flex-wrap gap-(--space-sm)">
             <a
@@ -17,40 +19,55 @@
             >
               Cotizar por WhatsApp
             </a>
-            <a href="#desarrollo-web" class="btn whitespace-nowrap">Ver los servicios</a>
+            <a href="#crear" class="btn whitespace-nowrap">Ver los servicios</a>
           </div>
         </div>
 
         <nav aria-label="Los seis servicios" class="panel overflow-hidden lg:col-span-5">
-          <p class="text-dim px-(--space-lg) py-(--space-lg) text-sm leading-relaxed">
-            Aquí está qué incluye cada servicio y qué recibes al terminar.
-          </p>
+          <template v-for="group in groups" :key="group.id">
+            <p class="border-hair text-dim border-t px-(--space-lg) py-(--space-md) text-sm leading-relaxed first:border-t-0">
+              {{ group.label }}
+            </p>
 
-          <a
-            v-for="service in services"
-            :key="service.slug"
-            :href="`#${service.slug}`"
-            class="border-hair flex items-center gap-(--space-md) border-t px-(--space-lg) py-(--space-lg) transition-colors hover:bg-well focus-visible:bg-well active:bg-panel"
-          >
-            <component
-              :is="icon(service.icon)"
-              class="text-dim size-6 shrink-0"
-              aria-hidden="true"
-            />
-            <span class="text-fg font-medium">{{ service.title }}</span>
-          </a>
+            <a
+              v-for="service in group.services"
+              :key="service.slug"
+              :href="`#${service.slug}`"
+              class="border-hair flex items-center gap-(--space-md) border-t px-(--space-lg) py-(--space-md) transition-colors hover:bg-well focus-visible:bg-well active:bg-panel"
+            >
+              <component
+                :is="icon(service.icon)"
+                class="text-dim size-6 shrink-0"
+                aria-hidden="true"
+              />
+              <span class="text-fg font-medium">{{ service.title }}</span>
+            </a>
+          </template>
         </nav>
       </div>
     </div>
   </section>
 
-  <!-- Los seis servicios, uno por sección, con su ancla. -->
-  <template v-for="(service, index) in services" :key="service.slug">
-    <section
-      :id="service.slug"
-      class="scroll-mt-(--space-3xl) border-t border-hair py-(--section-gap-l)"
-    >
-      <div class="container">
+  <!-- Los servicios, un bloque por grupo: qué resuelve cada uno, qué incluye
+       y qué recibes. -->
+  <section
+    v-for="group in groups"
+    :key="group.id"
+    :id="group.id"
+    class="border-hair border-t py-(--section-gap-l)"
+  >
+    <div class="container">
+      <h2 class="text-head">{{ group.label }}</h2>
+      <p class="text-dim mt-(--space-md) max-w-[46ch] text-sm leading-relaxed">
+        {{ group.line }}
+      </p>
+
+      <article
+        v-for="(service, index) in group.services"
+        :key="service.slug"
+        :id="service.slug"
+        class="scroll-mt-(--space-3xl) border-hair mt-(--section-gap-s) border-t pt-(--space-2xl)"
+      >
         <div class="grid gap-(--gap-columns) lg:grid-cols-12 lg:items-start">
           <div class="lg:col-span-5">
             <div class="flex items-start gap-(--space-md)">
@@ -59,8 +76,12 @@
                 class="text-dim mt-2 size-6 shrink-0"
                 aria-hidden="true"
               />
-              <h2 class="text-head">{{ service.title }}</h2>
+              <h3 class="text-[length:var(--text-2xl)]">{{ service.title }}</h3>
             </div>
+
+            <p class="text-dim mt-(--space-md) max-w-[34ch] text-sm leading-relaxed">
+              {{ service.short }}
+            </p>
 
             <a
               :href="whatsappLink(`Hola, quiero cotizar el servicio de ${service.title}.`)"
@@ -81,7 +102,7 @@
               </p>
 
               <div class="mt-(--space-2xl)">
-                <h3 class="text-item text-fg">Qué incluye</h3>
+                <h4 class="text-[length:var(--text-lg)] text-fg">Qué incluye</h4>
                 <ul class="mt-(--space-md)">
                   <li
                     v-for="item in service.includes"
@@ -95,7 +116,7 @@
               </div>
 
               <div class="mt-(--space-2xl)">
-                <h3 class="text-item text-fg">Qué recibes</h3>
+                <h4 class="text-[length:var(--text-lg)] text-fg">Qué recibes</h4>
                 <ul class="mt-(--space-md)">
                   <li
                     v-for="item in service.deliverables"
@@ -120,7 +141,7 @@
               class="mt-(--section-gap-s) grid gap-(--gap-columns) sm:grid-cols-2 lg:col-span-12"
             >
               <div class="panel p-(--space-lg)">
-                <h3 class="text-item text-fg">Qué incluye</h3>
+                <h4 class="text-[length:var(--text-lg)] text-fg">Qué incluye</h4>
                 <ul class="mt-(--space-md)">
                   <li
                     v-for="item in service.includes"
@@ -134,7 +155,7 @@
               </div>
 
               <div class="panel p-(--space-lg)">
-                <h3 class="text-item text-fg">Qué recibes</h3>
+                <h4 class="text-[length:var(--text-lg)] text-fg">Qué recibes</h4>
                 <ul class="mt-(--space-md)">
                   <li
                     v-for="item in service.deliverables"
@@ -149,9 +170,9 @@
             </div>
           </template>
         </div>
-      </div>
-    </section>
-  </template>
+      </article>
+    </div>
+  </section>
 
   <!-- El cierre: precios y contacto, en un solo bloque. -->
   <section class="border-hair border-t">
@@ -173,7 +194,7 @@ import {
   ShoppingCart,
   Workflow,
 } from "@lucide/vue";
-import { services } from "~/data/services";
+import { serviceGroups, services } from "~/data/services";
 import { whatsappLink } from "~/data/site";
 
 const icons: Record<string, Component> = {
@@ -186,6 +207,13 @@ const icons: Record<string, Component> = {
 };
 
 const icon = (name: string) => icons[name] ?? CodeXml;
+
+const groups = computed(() =>
+  serviceGroups.map((group) => ({
+    ...group,
+    services: services.filter((service) => service.group === group.id),
+  })),
+);
 
 useSeo({
   title: "Servicios web y automatización | Barco Soluciones IT",
