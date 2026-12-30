@@ -138,7 +138,6 @@
     </div>
   </section>
 
-  <ProcessIndex />
   <FaqSection />
   <ContactSection />
 </template>

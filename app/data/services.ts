@@ -1,4 +1,4 @@
-export type ServiceGroup = "crear" | "automatizar" | "sostener";
+export type ServiceGroup = "crear" | "automatizar" | "mantener";
 
 export interface Service {
   slug: string;
@@ -22,17 +22,17 @@ export const serviceGroups: { id: ServiceGroup; label: string; line: string }[] 
   {
     id: "crear",
     label: "Crear",
-    line: "Lo que tu negocio todavía no tiene.",
+    line: "Lo que tu negocio aún no tiene.",
   },
   {
     id: "automatizar",
     label: "Automatizar",
-    line: "Lo que hoy se hace a mano, todos los días.",
+    line: "Lo que hoy se hace a mano.",
   },
   {
-    id: "sostener",
-    label: "Sostener",
-    line: "Lo que ya está publicado y tiene que seguir funcionando.",
+    id: "mantener",
+    label: "Mantener",
+    line: "Lo que ya está publicado.",
   },
 ];
 
@@ -126,7 +126,7 @@ export const services: Service[] = [
     slug: "mantenimiento",
     title: "Mantenimiento y soporte",
     icon: "support",
-    group: "sostener",
+    group: "mantener",
     short: "Hosting, respaldos y soporte.",
     description:
       "Nos quedamos a cargo de la operación: copias de seguridad, actualizaciones, monitoreo, certificados y soporte con tiempos de respuesta claros.",
@@ -147,7 +147,7 @@ export const services: Service[] = [
     slug: "seo-y-rendimiento",
     title: "SEO local y rendimiento",
     icon: "search",
-    group: "sostener",
+    group: "mantener",
     short: "Que te encuentren y que cargue rápido.",
     description:
       "Trabajamos la parte técnica y de contenido que más impacta: velocidad real (Core Web Vitals), datos estructurados y perfil de empresa en Google.",

@@ -2,9 +2,9 @@
   <HeroSection />
   <FiguresBand />
   <WorkGrid />
+  <AudienceSection />
   <ServicesTable />
-  <ProcessIndex />
-  <WhySection />
+  <IncludedSection />
   <FaqSection />
   <ContactSection />
 </template>

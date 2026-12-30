@@ -1,25 +1,22 @@
+import { priceFrom } from "~/data/pricing";
+
 export interface Faq {
   question: string;
   answer: string;
 }
 
 /**
- * BORRADOR DE PRECIOS — Los rangos en USD de las dos primeras respuestas son
- * una propuesta armada con los precios que publican las agencias venezolanas
- * (diciembre de 2026), no tus números. Cámbialos por los reales antes de
- * publicar: son las únicas cifras del sitio que no salen de un proyecto
- * entregado.
+ * Los rangos en USD salen de `app/data/pricing.ts`, que es el único lugar
+ * donde hay que tocarlos: ese archivo está marcado como borrador.
  */
 export const faq: Faq[] = [
   {
     question: "¿Cuánto cuesta una página web?",
-    answer:
-      "Una landing arranca en USD 250 y un sitio corporativo va entre USD 500 y 1.200. El precio se cierra por alcance, antes de empezar.",
+    answer: `Una landing arranca en USD ${priceFrom.landing} y un sitio corporativo va entre USD ${priceFrom.site} y ${priceFrom.siteMax}. El precio se cierra por alcance, antes de empezar.`,
   },
   {
     question: "¿Y una tienda o una automatización?",
-    answer:
-      "Tienda online: entre USD 900 y 2.200. Automatización de un proceso: desde USD 400, más mantenimiento mensual desde USD 60.",
+    answer: `Tienda online: entre USD ${priceFrom.store} y ${priceFrom.storeMax}. Automatización de un proceso: desde USD ${priceFrom.automation}, más mantenimiento mensual desde USD ${priceFrom.maintenance}.`,
   },
   {
     question: "¿Cuánto tarda un proyecto?",

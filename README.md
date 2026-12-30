@@ -250,11 +250,12 @@ Todo el contenido editable vive en `app/data/`:
 | Archivo           | Qué contiene                                                            |
 | ----------------- | ----------------------------------------------------------------------- |
 | `site.ts`         | Nombre, descripción, WhatsApp, correo, ciudad, horarios, redes sociales |
-| `services.ts`     | Los 6 servicios (título, resumen, qué incluye, qué recibes)             |
-| `projects.ts`     | Los proyectos del portafolio (uno por objeto)                           |
+| `services.ts`     | Los 6 servicios (título, grupo, línea de resultado, qué incluye, qué recibes) |
+| `projects.ts`     | Los proyectos del portafolio (uno por objeto, con su cifra y su enlace a producción) |
 | `clients.ts`      | Logos de clientes                                                       |
-| `faq.ts`          | Preguntas frecuentes                                                    |
-| `process.ts`      | Pasos del proceso, cifras y diferenciales                               |
+| `faq.ts`          | Preguntas frecuentes: lee los rangos de `pricing.ts`                    |
+| `pricing.ts`      | Rangos de precio en USD (borrador): los leen el hero y la FAQ           |
+| `process.ts`      | Cifras de la banda y diferenciales                                      |
 | `testimonials.ts` | Testimonios (array vacío por ahora)                                     |
 
 El contenido no tiene Markdown: todo son datos de TypeScript. Así el copy se
@@ -294,10 +295,13 @@ revisa en un solo sitio y el HTML sale con el mismo estilo en cada página.
     hay algo que contar.
 11. **Search Console** y **Perfil de Empresa en Google**: pendientes de dar de
     alta el dominio nuevo.
+12. **Precios**: `app/data/pricing.ts` es un borrador armado con los precios que
+    publican las agencias venezolanas. Cámbialo por los tuyos antes de publicar:
+    de ahí salen el "desde USD 250" del hero y los rangos de la FAQ.
 
 ### Lo que se movió de sitio
 
-- La FAQ de la home quedó en las cuatro preguntas que más se preguntan. Las
+- La FAQ de la home lleva los rangos de precio y las preguntas de siempre. Las
   formas de pago viven en el bloque de contacto y la garantía, en la ficha de
   cada servicio (en `/servicios`).
 - Los resúmenes de los proyectos se acortaron para que la home quepa en el

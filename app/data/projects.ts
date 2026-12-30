@@ -16,6 +16,11 @@ export interface Project {
   url?: string;
   /** Cómo se llama el enlace a producción. Por defecto, "Visitar el sitio". */
   liveLabel?: string;
+  /**
+   * La cifra que prueba la escala del sistema. Sale del producto en
+   * producción: son números públicos del panel de Caracas City.
+   */
+  metric?: string;
   tags: string[];
   challenge: string;
   solution: string;
@@ -39,6 +44,7 @@ export const projects: Project[] = [
     gallery: ["/img/portfolio/senales-calculo.webp"],
     url: "https://caracascity.com/senales",
     liveLabel: "Ver el producto",
+    metric: "3.49$ al mes por suscriptor",
     tags: ["Laravel 12", "Postgres", "WhatsApp API", "Nuxt 4", "Workers"],
     challenge:
       "Faltaba el dato que le sirve a un chofer: cuándo se vacía un local. Cada desfasaje entre el catálogo y la tabla terminaba en un brief con la hora equivocada.",
@@ -102,6 +108,7 @@ export const projects: Project[] = [
     imageAlt:
       "Portada de Caracas City: el titular sobre la crema con las fotos de los eventos en arcos",
     url: "https://caracascity.com",
+    metric: "2.716 eventos publicados",
     tags: ["Nuxt", "Tailwind CSS", "SEO técnico", "Cloudflare"],
     challenge:
       "El sitio tenía que verse bien en móvil, cargar rápido pese a conexiones inestables y seguir creciendo en contenido sin depender de un desarrollador para cada cambio.",
@@ -126,6 +133,7 @@ export const projects: Project[] = [
       "Perfil de Instagram de Caracas City con las publicaciones automáticas de la agenda del día",
     url: "https://www.instagram.com/caracascityve/",
     liveLabel: "Ver el perfil",
+    metric: "1 publicación diaria, automática",
     tags: ["Automatización", "Instagram API", "Scraping", "Laravel"],
     challenge:
       "El catálogo de eventos se raspa varias veces al día y las publicaciones de redes se armaban a mano, todos los días. Cada publicación era una hora de trabajo y el resultado cambiaba según el día, sin que nadie supiera de dónde salía cada dato.",
@@ -150,6 +158,7 @@ export const projects: Project[] = [
       "Panel público de métricas de Caracas City: eventos, categorías, empresas, visitas y clics",
     url: "https://caracascity.com/caracascity-en-numeros",
     liveLabel: "Ver el panel",
+    metric: "146.230 interacciones registradas",
     tags: ["Dashboard", "Postgres", "SQL", "Nuxt"],
     challenge:
       "El tráfico del sitio vivía en una tabla que crece cada día, y el resumen se armaba en PHP: la aplicación se traía todas las filas y las agrupaba en memoria. Con el tiempo, ese cálculo se volvió la parte lenta de la página, y el panel interno repetía el mismo trabajo para cada lectura.",

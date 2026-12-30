@@ -26,6 +26,13 @@
         {{ project.summary }}
       </p>
 
+      <p
+        v-if="project.metric"
+        class="measured mt-(--space-md) text-[length:var(--text-lg)]"
+      >
+        {{ project.metric }}
+      </p>
+
       <div class="mt-(--space-lg) flex flex-wrap items-center gap-3 pt-(--space-md)">
         <span class="measured">{{ project.year }}</span>
         <NuxtLink

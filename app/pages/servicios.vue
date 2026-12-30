@@ -19,7 +19,14 @@
             >
               Cotizar por WhatsApp
             </a>
-            <a href="#crear" class="btn whitespace-nowrap">Ver los servicios</a>
+            <a
+              :href="whatsappLink(diagnosticMessage)"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn whitespace-nowrap"
+            >
+              Llamada de 20 minutos
+            </a>
           </div>
         </div>
 
@@ -195,7 +202,7 @@ import {
   Workflow,
 } from "@lucide/vue";
 import { serviceGroups, services } from "~/data/services";
-import { whatsappLink } from "~/data/site";
+import { diagnosticMessage, whatsappLink } from "~/data/site";
 
 const icons: Record<string, Component> = {
   code: CodeXml,

@@ -32,6 +32,13 @@ export const whatsappLink = (message?: string) =>
     message ? `?text=${encodeURIComponent(message)}` : ""
   }`;
 
+/**
+ * El mensaje de la llamada de 20 minutos. Es el mismo en el hero y en
+ * /servicios, y es lo que se abre en WhatsApp cuando se pulsa.
+ */
+export const diagnosticMessage =
+  "Hola, quiero una llamada de 20 minutos para saber qué necesito.";
+
 export const navigation = [
   { label: "Inicio", to: "/" },
   { label: "Servicios", to: "/servicios" },

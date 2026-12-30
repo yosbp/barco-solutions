@@ -1,8 +1,5 @@
 <template>
-  <!-- El padding del hero es `--space-3xl` y no `--section-gap-s`: con la
-       captura a 4:3 el bloque queda corto y dejaba 161px de vacío antes de la
-       sección siguiente (gate 79). -->
-  <section class="border-hair border-b py-(--space-3xl)">
+  <section class="border-hair border-b py-(--section-gap-s)">
     <div class="container">
       <div class="grid gap-(--gap-columns) lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-6">
@@ -13,6 +10,12 @@
 
           <p class="lead mt-(--space-lg)">
             Sitios, tiendas y automatizaciones para empresas de Caracas y Venezuela.
+          </p>
+
+          <!-- El precio de arranque va en la primera pantalla: deja pasar al
+               que va a contratar y frena al que solo está mirando. -->
+          <p class="measured mt-(--space-md) text-[length:var(--text-lg)]">
+            Precios desde USD {{ priceFrom.landing }}
           </p>
 
           <ul class="mt-(--space-lg)">
@@ -37,6 +40,19 @@
             </a>
             <a href="#trabajo" class="btn whitespace-nowrap">Ver el trabajo</a>
           </div>
+
+          <!-- La llamada corta: para quien todavía no sabe qué necesita. -->
+          <p class="text-dim mt-(--space-md) text-sm">
+            ¿No sabes qué necesitas?
+            <a
+              :href="whatsappLink(diagnosticMessage)"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-signal underline underline-offset-4"
+            >
+              Una llamada de 20 minutos
+            </a>
+          </p>
         </div>
 
         <figure class="panel overflow-hidden lg:col-span-6">
@@ -65,7 +81,8 @@
 
 <script setup lang="ts">
 import { Check } from "@lucide/vue";
-import { whatsappLink } from "~/data/site";
+import { priceFrom } from "~/data/pricing";
+import { diagnosticMessage, whatsappLink } from "~/data/site";
 
 // Tres razones para creer, en una línea cada una. Lo que no cabe aquí vive en
 // el índice de servicios.

@@ -7,10 +7,17 @@
         </div>
 
         <div class="lg:col-span-7">
-          <details v-for="(item, index) in items" :key="item.question" class="group">
+          <!-- `open` va en el <details>, no en el <summary>: con el atributo
+               en el summary, la primera respuesta (la del precio) salía
+               cerrada. -->
+          <details
+            v-for="(item, index) in items"
+            :key="item.question"
+            class="group"
+            :open="index === 0"
+          >
             <summary
               class="marker-none flex cursor-pointer list-none items-center justify-between gap-(--space-lg) border-hair border-t py-(--space-lg)"
-              :open="index === 0"
             >
               <h3 class="text-fg group-hover:text-signal text-lg transition-colors">
                 {{ item.question }}

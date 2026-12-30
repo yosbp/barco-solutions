@@ -10,6 +10,13 @@
             {{ project.summary }}
           </p>
 
+          <p
+            v-if="project.metric"
+            class="measured mt-(--space-md) text-[length:var(--text-lg)]"
+          >
+            {{ project.metric }}
+          </p>
+
           <div class="mt-(--space-xl) flex flex-wrap gap-(--space-sm)">
             <a
               v-if="project.url"
